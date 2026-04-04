@@ -320,13 +320,36 @@ src/
 │   ├── useLoginPresenter.js  ← login logic
 │   └── useProducts.js        ← products logic
 ├── components/
-│   └── ProtectedRoute.jsx    ← route guard
+│   ├── ProtectedRoute.jsx    ← route guard
+│   └── Button.tsx            ← reusable component
+├── stories/
+│   └── Button.stories.tsx    ← Storybook stories
 ├── pages/
 │   ├── LoginPage.jsx
 │   ├── AuthCallbackPage.jsx
 │   └── DashboardPage.jsx
 └── App.jsx                   ← all routes
 ```
+
+### Storybook Convention
+
+Stories live in a **dedicated `src/stories/` folder**, separate from components.
+
+```
+src/
+├── components/
+│   ├── Button.tsx        ← component
+│   └── Card.tsx
+└── stories/
+    ├── Button.stories.tsx  ← imports from ../components/Button
+    └── Card.stories.tsx    ← imports from ../components/Card
+```
+
+**Rules:**
+- ✅ All stories go in `src/stories/`
+- ✅ Import components with relative path `../components/ComponentName`
+- ❌ Never put stories inside `src/components/`
+- ❌ Never put stories in `src/` root
 
 -----
 
