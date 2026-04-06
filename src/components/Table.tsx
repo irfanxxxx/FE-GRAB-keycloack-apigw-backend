@@ -139,9 +139,29 @@ export function Table<T>({
               Last
             </button>
           </div>
-          <span className="text-sm text-gray-600">
-            Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
-          </span>
+
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">Go to page:</span>
+              <select
+                value={table.getState().pagination.pageIndex + 1}
+                onChange={(e) => {
+                  const page = e.target.value ? Number(e.target.value) - 1 : 0
+                  table.setPageIndex(page)
+                }}
+                className="px-2 py-1 text-sm border border-gray-300 rounded hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              >
+                {Array.from({ length: table.getPageCount() }, (_, i) => (
+                  <option key={i} value={i + 1}>
+                    {i + 1}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <span className="text-sm text-gray-600">
+              of {table.getPageCount()}
+            </span>
+          </div>
         </div>
       )}
     </div>
