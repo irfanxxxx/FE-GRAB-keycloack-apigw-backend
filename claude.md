@@ -396,6 +396,171 @@ hooks/useUploadPresenter.ts    ← upload logic
 
 -----
 
+## 12. Pattern 3 — Custom Hook per Feature (Most Popular in 2024–2026)
+
+This is the **industry standard** approach for modern React.
+
+### The Pattern
+
+```tsx
+// services/productService.ts — API calls (Model)
+const productService = {
+  async getAll() {
+    const { data } = await api.get('/products')
+    return data
+  },
+}
+
+// hooks/useProductsPresenter.ts — all logic (Presenter)
+export function useProductsPresenter() {
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true)
+      try {
+        const data = await productService.getAll()
+        setProducts(data)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to load')
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchData()
+  }, [])
+
+  return { products, loading, error }
+}
+
+// pages/ProductsPage.tsx — pure UI (View)
+export default function ProductsPage() {
+  const { products, loading, error } = useProductsPresenter()
+
+  if (loading) return <p>Loading...</p>
+  if (error) return <p>{error}</p>
+  
+  return (
+    <div>
+      {products.map(p => (
+        <ProductCard key={p.id} product={p} />
+      ))}
+    </div>
+  )
+}
+```
+
+### Why Pattern 3 Wins
+
+|Aspect|Pattern 1 (Logic in Component)|Pattern 2 (Props Down)|**Pattern 3 (Hook)**|
+|---|---|---|---|
+|Reusability|❌ Locked|✅ Via props|✅✅ Anywhere|
+|Testability|❌ Hard|✅ Medium|✅✅ Easy|
+|Component Size|❌ Bloated|✅ Small|✅✅ Minimal|
+|Data Sharing|❌ Prop drilling|❌ Prop drilling|✅✅ Just call hook|
+|Self-contained|✅ Yes|❌ No|✅✅ Yes|
+|Maintainability|❌ Mixed concerns|✅ OK|✅✅ Clear separation|
+
+### Pattern 3 vs React Query
+
+**Pattern 3 (with `useEffect`):**
+- ✅ Simple, no dependencies
+- ✅ Full control over caching/retry
+- ❌ Manual loading/error states
+- ❌ Manual cleanup
+
+**React Query (production large apps):**
+- ✅ Auto-caching, auto-retry
+- ✅ Background refetch
+- ❌ Extra dependency
+- ❌ Learning curve
+
+**Rule:** Start with Pattern 3. Switch to React Query when you need advanced caching.
+
+### Examples from Your Project
+
+```tsx
+// ✅ useLoginPresenter.ts — already using Pattern 3
+export function useLoginPresenter() {
+  const [error, setError] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const navigate = useNavigate()
+  const setAuth = useAuthStore(s => s.setAuth)
+
+  const onLoginSubmit = async (values: LoginFormValues) => {
+    try {
+      setLoading(true)
+      const { user, token, refreshToken } = await authService.login(
+        values.email,
+        values.password
+      )
+      setAuth(user, token, refreshToken)
+      navigate('/dashboard')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Login failed')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return { error, loading, onLoginSubmit, onLoginWithGoogle }
+}
+
+// ✅ LoginPage.tsx — pure UI
+export default function LoginPage() {
+  const { error, loading, onLoginSubmit } = useLoginPresenter()
+  const { register, handleSubmit } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+  })
+
+  return (
+    <form onSubmit={handleSubmit(onLoginSubmit)}>
+      {/* JSX only, zero logic */}
+    </form>
+  )
+}
+```
+
+### Best Practices
+
+✅ **Do:**
+- One hook per feature/page
+- Keep hooks focused and single-responsibility
+- Export hook return value as a named type
+- Use Zustand for global state (auth, user, cart)
+- Use custom hooks for local feature logic
+
+❌ **Don't:**
+- Put logic inside components
+- Fetch in multiple places
+- Use multiple hooks for one feature
+- Mix API calls with UI logic
+
+### When NOT to Use Pattern 3
+
+❌ Simple local state:
+```tsx
+const [isOpen, setIsOpen] = useState(false) // Just use useState
+```
+
+❌ Tiny components:
+```tsx
+function Button({ onClick, label }) {
+  return <button onClick={onClick}>{label}</button> // No hook needed
+}
+```
+
+### Industry Standard
+
+- **React Query / SWR** = Pattern 3 + auto-caching (enterprise)
+- **Next.js** = Pattern 3 in Server Components
+- **Vue 3** = Composables (same concept)
+- **Svelte** = Stores (same idea)
+
+-----
+
 ## Decision Cheatsheet
 
 |Problem                        |Solution                      |
