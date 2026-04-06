@@ -16,7 +16,7 @@ export default function LoginPage() {
   return (
     <div className="w-full min-h-screen flex items-center justify-center bg-gray-50">
       <div className="w-full max-w-md bg-white rounded-2xl shadow p-8 space-y-6">
-        <h1 className="text-2xl font-bold text-gray-900">Sign in</h1>
+        <h1 className="text-2xl font-bold text-gray-600">Sign in</h1>
 
         <form onSubmit={handleSubmit(onLoginSubmit)} className="space-y-4">
           <div>
@@ -94,4 +94,3 @@ export default function LoginPage() {
     </div>
   )
 }
-
