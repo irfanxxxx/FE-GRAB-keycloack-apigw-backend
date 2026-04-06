@@ -288,68 +288,111 @@ Navigate to /dashboard
 
 -----
 
-## Full Architecture
+## 10. File Upload Pattern
+
+Same MVP pattern applies — hook handles all logic, component is pure UI.
 
 ```
-Page Component (View)
-    ↓ uses
-Custom Hook (Presenter)
-    ↓ calls
-Service file (Model)
-    ↓ calls
-api.js (Axios instance)
-    ↓ interceptor adds token from Zustand automatically
-Backend API
-    ↓ 401 expired?
-Interceptor → refresh token or logout + redirect
+services/uploadService.ts     → Model  (multipart API call + progress)
+hooks/useUploadPresenter.ts   → Presenter (loading, progress, error, success)
+pages/UploadPage.tsx          → View   (pure UI)
 ```
+
+```ts
+// services/uploadService.ts
+const uploadService = {
+  async uploadFile(file: File, onProgress?: (percent: number) => void) {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const { data } = await api.post('/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: (e) => {
+        if (e.total) onProgress?.(Math.round((e.loaded * 100) / e.total))
+      },
+    })
+    return data
+  },
+}
+```
+
+```ts
+// hooks/useUploadPresenter.ts — logic only
+export function useUploadPresenter() {
+  const [progress, setProgress] = useState(0)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [success, setSuccess] = useState(false)
+
+  const onFileSubmit = async (file: File) => {
+    try {
+      setLoading(true)
+      setError(null)
+      setSuccess(false)
+      await uploadService.uploadFile(file, setProgress)
+      setSuccess(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Upload failed')
+    } finally {
+      setLoading(false)
+      setProgress(0)
+    }
+  }
+
+  return { progress, loading, error, success, onFileSubmit }
+}
+```
+
+```tsx
+// pages/UploadPage.tsx — UI only, zero logic
+export default function UploadPage() {
+  const { progress, loading, error, success, onFileSubmit } = useUploadPresenter()
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) onFileSubmit(file)
+  }
+
+  return (
+    <div>
+      <input type="file" onChange={handleChange} disabled={loading} />
+      {loading && <p>Uploading... {progress}%</p>}
+      {error && <p className="text-red-500">{error}</p>}
+      {success && <p className="text-green-500">Upload complete!</p>}
+    </div>
+  )
+}
+```
+
+**Upload state lives in the hook:**
+
+|State     |Type   |Purpose                     |
+|----------|-------|----------------------------|
+|`loading` |boolean|Disable button during upload|
+|`progress`|number |0–100% for progress bar     |
+|`error`   |string |Show error message          |
+|`success` |boolean|Show success feedback       |
+
+**Key trick:** Axios `onUploadProgress` callback is passed from hook → service, keeping the service reusable and the hook in control of state.
 
 -----
 
-## Folder Structure
+## 11. Data Fetching — Where Logic Lives
+
+|Scenario                       |Pattern                                             |
+|-------------------------------|----------------------------------------------------|
+|Simple page with 1 list        |Fetch in page hook → pass props down                |
+|Complex page with many sections|Each section has its own hook                       |
+|Upload / mutation              |`useXxxPresenter` hook with loading, progress, error|
+|Large apps                     |`React Query` / `SWR` replaces `useEffect` fetching |
+
+**Rule:** One hook per feature. Page is always pure UI.
 
 ```
-src/
-├── services/
-│   ├── api.js                ← axios instance + interceptors
-│   ├── authService.js        ← OAuth, login, logout, refresh
-│   └── productService.js     ← feature-specific services
-├── store/
-│   └── useAuthStore.js       ← Zustand + persist
-├── hooks/
-│   ├── useLoginPresenter.js  ← login logic
-│   └── useProducts.js        ← products logic
-├── components/
-│   ├── ProtectedRoute.jsx    ← route guard
-│   └── Button.tsx            ← reusable component
-├── stories/
-│   └── Button.stories.tsx    ← Storybook stories
-├── pages/
-│   ├── LoginPage.jsx
-│   ├── AuthCallbackPage.jsx
-│   └── DashboardPage.jsx
-└── App.jsx                   ← all routes
+hooks/useLoginPresenter.ts     ← login logic
+hooks/useDashboardPresenter.ts ← dashboard data
+hooks/useUploadPresenter.ts    ← upload logic
 ```
-
-### Storybook Convention
-
-Stories live in a **dedicated `src/stories/` folder**, separate from components.
-
-```
-src/
-├── components/
-│   ├── Button.tsx        ← component
-│   └── Card.tsx
-└── stories/
-    ├── Button.stories.tsx  ← imports from ../components/Button
-    └── Card.stories.tsx    ← imports from ../components/Card
-```
-
-**Rules:**
-- ✅ All stories go in `src/stories/`
-- ✅ Import components with relative path `../components/ComponentName`
-- ❌ Never put stories inside `src/components/`
-- ❌ Never put stories in `src/` root
 
 -----
 
@@ -370,3 +413,6 @@ src/
 |Separate logic from UI         |Custom hooks as Presenters    |
 |Complex forms                  |`react-hook-form` + `zod`     |
 |Tailwind + pre-built components|`shadcn/ui`                   |
+|File upload                    |`useUploadPresenter` hook     |
+|Upload progress                |Axios `onUploadProgress` → hook state|
+
