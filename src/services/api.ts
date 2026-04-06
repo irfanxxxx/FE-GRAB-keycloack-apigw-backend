@@ -1,8 +1,9 @@
 import axios from 'axios'
 import useAuthStore from '../store/useAuthStore'
+import { ENV } from '../config/env'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'https://api.example.com',
+  baseURL: ENV.API_BASE_URL,
   timeout: 10000,
 })
 
@@ -26,4 +27,3 @@ api.interceptors.response.use(
 )
 
 export default api
-
