@@ -177,6 +177,7 @@ export const WithDisabledOptions: Story = {
   args: {
     label: 'Fruits (Some Disabled)',
     placeholder: 'Choose an option',
+    options: defaultOptions,
     onChange: fn(),
   },
 }

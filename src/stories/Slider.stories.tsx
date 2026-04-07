@@ -34,6 +34,7 @@ export const Basic: Story = {
   },
   args: {
     label: 'Volume',
+    value: 50,
     min: 0,
     max: 100,
     step: 1,
@@ -83,6 +84,7 @@ export const WithValueOnly: Story = {
   },
   args: {
     label: 'Price Range',
+    value: 50,
     min: 0,
     max: 1000,
     step: 10,
@@ -141,6 +143,7 @@ export const WithHelperText: Story = {
   },
   args: {
     label: 'Brightness',
+    value: 50,
     min: 0,
     max: 100,
     helperText: 'Adjust the brightness level (0-100)',
@@ -296,6 +299,7 @@ export const PriceRange: Story = {
   },
   args: {
     label: 'Price Range',
+    value: 500,
     min: 0,
     max: 1000,
     step: 10,
@@ -319,6 +323,7 @@ export const DecimalValues: Story = {
   },
   args: {
     label: 'Opacity',
+    value: 2.5,
     min: 0,
     max: 1,
     step: 0.1,
@@ -342,13 +347,14 @@ export const RangeSliderBasic: Story = {
         onChange={(m, mx) => {
           setMin(m)
           setMax(mx)
-          args.onChange(m, mx)
         }}
       />
     )
   },
   args: {
     label: 'Price Range',
+    minValue: 20,
+    maxValue: 80,
     min: 0,
     max: 100,
     onChange: fn(),
@@ -367,7 +373,6 @@ export const RangeSliderWithoutLabels: Story = {
         onChange={(m, mx) => {
           setMin(m)
           setMax(mx)
-          args.onChange(m, mx)
         }}
       />
     )
@@ -375,6 +380,8 @@ export const RangeSliderWithoutLabels: Story = {
   args: {
     minValue: 20,
     maxValue: 80,
+    min: 0,
+    max: 100,
     showLabel: false,
     showValue: false,
     onChange: fn(),
@@ -393,13 +400,14 @@ export const RangeSliderPriceFilter: Story = {
         onChange={(m, mx) => {
           setMin(m)
           setMax(mx)
-          args.onChange(m, mx)
         }}
       />
     )
   },
   args: {
     label: 'Price Filter',
+    minValue: 100,
+    maxValue: 500,
     min: 0,
     max: 1000,
     step: 50,
@@ -413,6 +421,8 @@ export const RangeSliderDisabled: Story = {
     label: 'Disabled Range',
     minValue: 25,
     maxValue: 75,
+    min: 0,
+    max: 100,
     disabled: true,
     onChange: fn(),
   },
@@ -430,7 +440,6 @@ export const RangeSliderWithError: Story = {
         onChange={(m, mx) => {
           setMin(m)
           setMax(mx)
-          args.onChange(m, mx)
         }}
       />
     )
@@ -439,6 +448,8 @@ export const RangeSliderWithError: Story = {
     label: 'Select Valid Range',
     minValue: 20,
     maxValue: 80,
+    min: 0,
+    max: 100,
     error: 'Min and max must be at least 30 apart',
     onChange: fn(),
   },
@@ -456,13 +467,14 @@ export const RangeSliderWithHelper: Story = {
         onChange={(m, mx) => {
           setMin(m)
           setMax(mx)
-          args.onChange(m, mx)
         }}
       />
     )
   },
   args: {
     label: 'Age Range',
+    minValue: 20,
+    maxValue: 80,
     min: 0,
     max: 100,
     helperText: 'Select your preferred age range',

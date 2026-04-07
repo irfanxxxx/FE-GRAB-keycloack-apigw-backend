@@ -171,6 +171,9 @@ export const MultipleProgresses: Story = {
       <ProgressBar label="Task 4" value={25} color="red" />
     </div>
   ),
+  args: {
+    value: 0,
+  },
 }
 
 export const ProgressAnimation: Story = {
@@ -215,6 +218,9 @@ export const ProgressAnimation: Story = {
       </div>
     )
   },
+  args: {
+    value: 0,
+  },
 }
 
 export const StepProgress: Story = {
@@ -234,9 +240,12 @@ export const StepProgress: Story = {
       </div>
       <div>
         <h3 className="text-sm font-semibold mb-2">Step 4: Confirmation</h3>
-        <ProgressBar value={0} color="gray" size="md" />
+        <ProgressBar value={0} color="indigo" size="md" />
       </div>
     </div>
   ),
+  args: {
+    value: 0,
+  },
 }
 

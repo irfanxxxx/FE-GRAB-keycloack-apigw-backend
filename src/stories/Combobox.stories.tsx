@@ -211,6 +211,7 @@ export const WithDisabledOptions: Story = {
   args: {
     label: 'Languages (Some Unavailable)',
     placeholder: 'Search or select...',
+    options: defaultOptions,
     onChange: fn(),
     onSearch: fn(),
   },
