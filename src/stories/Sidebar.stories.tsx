@@ -123,3 +123,51 @@ export const ShortTitle: Story = {
     defaultCollapsed: false,
   },
 }
+
+export const ThreeLayerNesting: Story = {
+  args: {
+    items: [
+      {
+        label: 'Dashboard',
+        href: '/dashboard',
+        icon: (
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h2m14-5v5a1 1 0 01-1 1h-2m0-7V9a1 1 0 00-1-1h-2m0 0H9m0 0H7a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1V9a1 1 0 00-1-1h-2m0 0H9" />
+          </svg>
+        ),
+      },
+      {
+        label: 'Ecom',
+        href: '/ecom',
+        icon: (
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+        ),
+        children: [
+          {
+            label: 'Product',
+            href: '/ecom/product',
+            children: [
+              { label: 'List', href: '/product/list' },
+              { label: 'Create', href: '/product/create' },
+              { label: 'Edit', href: '/product/edit' },
+            ],
+          },
+          {
+            label: 'Orders',
+            href: '/ecom/orders',
+            children: [
+              { label: 'Pending', href: '/orders/pending' },
+              { label: 'Completed', href: '/orders/completed' },
+            ],
+          },
+        ],
+      },
+    ],
+    title: 'Symphonia',
+    collapsible: true,
+    defaultCollapsed: false,
+  },
+}
+
