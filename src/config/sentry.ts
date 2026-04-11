@@ -1,5 +1,4 @@
 import * as Sentry from '@sentry/react'
-import { BrowserTracing } from '@sentry/tracing'
 
 export const initSentry = () => {
   const sentryDsn = import.meta.env.VITE_SENTRY_DSN
@@ -15,8 +14,8 @@ export const initSentry = () => {
     dsn: sentryDsn,
     environment,
     integrations: [
-      new BrowserTracing(),
-      new Sentry.Replay({
+      Sentry.browserTracingIntegration(),
+      Sentry.replayIntegration({
         maskAllText: true,
         blockAllMedia: true,
       }),
@@ -35,6 +34,3 @@ export const initSentry = () => {
 
   console.log(`✅ Sentry initialized for ${environment} environment`)
 }
-
-export default Sentry
-
