@@ -32,3 +32,4 @@ api.interceptors.response.use(
 )
 
 export { api, apiKeycloak }
+export default api
