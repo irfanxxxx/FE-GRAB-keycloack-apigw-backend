@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { z } from 'zod'
 import authService from '../services/authService'
-import useAuthStore from '../store/useAuthStore'
 
 export const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -14,27 +12,33 @@ export type LoginFormValues = z.infer<typeof loginSchema>
 export function useLoginPresenter() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const navigate = useNavigate()
-  const setAuth = useAuthStore((s) => s.setAuth)
+  // const navigate = useNavigate()
+  // const setAuth = useAuthStore((s) => s.setAuth)
 
-  const onLoginSubmit = async (values: LoginFormValues) => {
+  // const onLoginSubmit = async (values: LoginFormValues) => {
+  //   try {
+  //     setLoading(true)
+  //     setError(null)
+  //     const { user, token, refreshToken } = await authService.login(values.email, values.password)
+  //     setAuth(user, token, refreshToken)
+  //     navigate('/dashboard')
+  //   } catch (err: unknown) {
+  //     setError(err instanceof Error ? err.message : 'Login failed')
+  //   } finally {
+  //     setLoading(false)
+  //   }
+  // }
+
+  const onLoginWithKeycloak = async () => {
     try {
       setLoading(true)
-      setError(null)
-      const { user, token, refreshToken } = await authService.login(values.email, values.password)
-      setAuth(user, token, refreshToken)
-      navigate('/dashboard')
+      await authService.loginWithKeyloak()
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Login failed')
-    } finally {
+      setError(err instanceof Error ? err.message : 'Keycloak login failed')
       setLoading(false)
     }
   }
 
-  const onLoginWithGoogle = () => {
-    authService.loginWithGoogle()
-  }
-
-  return { error, loading, onLoginSubmit, onLoginWithGoogle }
+  return { error, loading, onLoginWithKeycloak }
 }
 

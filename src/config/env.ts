@@ -6,6 +6,8 @@
 export const ENV = {
   // API
   API_BASE_URL: import.meta.env.VITE_API_BASE_URL || 'https://api.example.com',
+  API_AUTH_KEYLOAK : import.meta.env.VITE_AUTH_REALM|| 'https://auth.example.com/realms/symphonia',
+  KEYCLOAK_CLIENT_ID: import.meta.env.VITE_KEYCLOAK_CLIENT_ID || 'symphonia-client',
 
   // App Info
   APP_NAME: import.meta.env.VITE_APP_NAME || 'Symphonia',

@@ -2,6 +2,11 @@ import axios from 'axios'
 import useAuthStore from '../store/useAuthStore'
 import { ENV } from '../config/env'
 
+const apiKeycloak = axios.create({
+    baseURL:ENV.API_AUTH_KEYLOAK,
+    timeout:10000
+})
+
 const api = axios.create({
   baseURL: ENV.API_BASE_URL,
   timeout: 10000,
@@ -26,4 +31,4 @@ api.interceptors.response.use(
   }
 )
 
-export default api
+export { api, apiKeycloak }

@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export interface NavItem {
   label: string
@@ -30,6 +30,39 @@ export function Sidebar({
   const isActive = (href: string) => {
     return location.pathname === href || location.pathname.startsWith(href + '/')
   }
+
+  // Find all parent items that contain an active descendant
+  const findActiveParents = (navItems: NavItem[]): string[] => {
+    const activeParents: string[] = []
+
+    const traverse = (item: NavItem): boolean => {
+      if (isActive(item.href)) {
+        return true
+      }
+
+      if (item.children) {
+        for (const child of item.children) {
+          if (traverse(child)) {
+            activeParents.push(item.href)
+            return true
+          }
+        }
+      }
+
+      return false
+    }
+
+    navItems.forEach((item) => {
+      traverse(item)
+    })
+
+    return activeParents
+  }
+
+  // Auto-expand parent items when location changes
+  useEffect(() => {
+    setExpandedItems(findActiveParents(items))
+  }, [location.pathname, items])
 
   const toggleSubmenu = (href: string) => {
     setExpandedItems((prev) =>

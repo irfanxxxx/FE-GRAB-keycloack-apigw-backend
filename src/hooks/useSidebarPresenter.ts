@@ -20,6 +20,14 @@ const navItems: NavItem[] = [
             }
         ]
     },
+    {
+        label: 'Settings', href: '/setting', children: [
+            {
+                label: 'General',
+                href:'/setting/general'
+            }
+        ]
+    }
 ]
 
 export function useSidebarPresenter(): UseSidebarPresenterResult {
