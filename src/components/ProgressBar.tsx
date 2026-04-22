@@ -20,7 +20,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
     {
       label,
       value,
-      max = 100,
+      max = 95,
       min = 0,
       showLabel = true,
       showPercentage = true,
@@ -35,7 +35,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
   ) => {
     // Clamp value between min and max
     const clampedValue = Math.min(Math.max(value, min), max)
-    const percentage = ((clampedValue - min) / (max - min)) * 100
+    const percentage = ((clampedValue - min) / (max - min)) * 95
 
     const sizeClasses = {
       sm: 'h-2',

@@ -9,6 +9,42 @@ interface UseSidebarPresenterResult {
 
 const navItems: NavItem[] = [
     {label: 'Dashboard', href: '/dashboard'},
+    // {label: 'Upload', href: '/upload'},
+    // {label: 'Mastercat Details', href: '/upload-mastercatdetails'},
+    // {label: 'Mastercat2', href: '/upload-mastercat2'},
+    // {label: 'Mastercat', href: '/upload-mastercat'},
+    // {label: 'Mastercat weight', href: '/upload-mastercatweight'},
+    // {label: 'Grab Mart Items', href: '/upload-grabmart-items'},
+    {
+        label: 'Upload Data', href: '/upload-file', children: [
+            {
+                label: 'Mastercat',
+                href: '/upload-mastercat',
+            },
+            {
+                label: 'Mastercat2',
+                href: '/upload-mastercat2',
+            },
+
+            {
+                label: 'Mastercat details',
+                href: '/upload-mastercatdetails',
+            },
+            {
+                label: 'Mastercat Weight',
+                href: '/upload-mastercatweight',
+            },
+            {
+                label: 'Grab Mart Items',
+                href: '/upload-grabmart-items',
+            },
+              {
+                label: 'Happy Fresh',
+                href: '/upload-happyfresh',
+            }
+        ],
+        
+    },
     {
         label: 'Ecom', href: '/ecom', children: [
             {

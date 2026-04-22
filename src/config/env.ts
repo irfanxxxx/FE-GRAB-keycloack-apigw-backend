@@ -6,11 +6,12 @@
 export const ENV = {
   // API
   API_BASE_URL: import.meta.env.VITE_API_BASE_URL || 'https://api.example.com',
-  API_AUTH_KEYLOAK : import.meta.env.VITE_AUTH_REALM|| 'https://auth.example.com/realms/symphonia',
+  API_AUTH_KEYCLOAK: import.meta.env.VITE_AUTH_REALM || 'https://auth.example.com/realms/symphonia',
+  API_GRAB_BASE_URL: import.meta.env.VITE_API_GRAB_BASE_URL || 'http://localhost:8080/api/grab/v1',
   KEYCLOAK_CLIENT_ID: import.meta.env.VITE_KEYCLOAK_CLIENT_ID || 'symphonia-client',
 
   // App Info
-  APP_NAME: import.meta.env.VITE_APP_NAME || 'Symphonia',
+  APP_NAME: import.meta.env.VITE_APP_NAME || 'Grab Upload Csv Tool',
   APP_VERSION: import.meta.env.VITE_APP_VERSION || '1.0.0',
 
   // Logging

@@ -1,0 +1,56 @@
+import api from './api'
+import { ENV } from '../config/env'
+
+const UPLOAD_api = `${ENV.API_GRAB_BASE_URL}/upload/happyfresh`
+const UPLOAD_TIMEOUT_MS = 43200000
+
+const uploadServiceHappyFresh = {
+  async uploadFile(file: File, onProgress?: (percent: number) => void) {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const { data } = await api.post('/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: (e) => {
+        if (e.total) {
+          onProgress?.(Math.round((e.loaded * 100) / e.total))
+        }
+      },
+    })
+    return data
+  },
+
+  async uploadMasterCatFile(file: File, onProgress?: (percent: number) => void) {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const { data } = await api.post(UPLOAD_api, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: UPLOAD_TIMEOUT_MS,
+      onUploadProgress: (e) => {
+        if (e.total) {
+          onProgress?.(Math.round((e.loaded * 100) / e.total))
+        }
+      },
+    })
+    return data
+  },
+
+  async deleteMaster() {
+    const { data } = await api.delete(UPLOAD_api, {
+      timeout: UPLOAD_TIMEOUT_MS,
+    })
+    return data
+  },
+
+  async getHappyfresh(page: number = 1, size: number = 5) {
+    const zeroBasedPage = page - 1
+    const { data } = await api.get(`${UPLOAD_api}?page=${zeroBasedPage}&size=${size}`, {
+      timeout: UPLOAD_TIMEOUT_MS,
+    })
+    return data
+  },
+}
+
+export default uploadServiceHappyFresh
+
