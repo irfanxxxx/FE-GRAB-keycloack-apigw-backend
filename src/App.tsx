@@ -12,7 +12,6 @@ import { TopBar } from './components/TopBar'
 import { useSidebarPresenter } from './hooks/useSidebarPresenter'
 import ApiAccessPage from './pages/ApiAccessPage'
 import MasterCat2UploadPage from './pages/MasterCat2UploadPage'
-import MasterCat2UploadPage123 from './pages/MasterCat2UploadPage123'
 import MasterCatWeightUploadPage from './pages/MasterCatWeightUploadPage'
 import MasterGrabMartItemUploadPage from './pages/MasterGrabMartItemUploadPage'
 import MasterHappyFreshUploadPage from './pages/MasterHappyFreshUploadPage'
@@ -76,17 +75,6 @@ function App() {
             // <ProtectedRoute>
             <ProtectedLayout>
               <MasterCat2UploadPage />
-            </ProtectedLayout>
-            // </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/upload-mastercat2abc"
-          element={
-            // <ProtectedRoute>
-            <ProtectedLayout>
-              <MasterCat2UploadPage123 />
             </ProtectedLayout>
             // </ProtectedRoute>
           }
