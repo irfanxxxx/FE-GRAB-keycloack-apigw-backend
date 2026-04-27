@@ -1,7 +1,7 @@
 import api from './api'
 import { ENV } from '../config/env'
-// import type { MasterCat } from '../models/masterCat'
-// import type { PageResponse } from '../models/PageResponse'
+import type { MasterCat2 } from '../models/masterCat2'
+import type { PageResponse } from '../models/PageResponse'
 
 
 const UPLOAD_api = `${ENV.API_GRAB_BASE_URL}/upload/mastercat2csv`
@@ -45,25 +45,25 @@ const uploadServiceMasterCat2 = {
     })
     return data
   },
-   async getMasterCat2(page: number = 1, size: number = 5) {
-    const zeroBasedPage = page - 1
-    const { data } = await api.get( `${UPLOAD_api}?page=${zeroBasedPage}&size=${size}`, {
-      timeout: UPLOAD_TIMEOUT_MS,
-    })
-    return data
-  },
+  //  async getMasterCat2(page: number = 1, size: number = 5) {
+  //   const zeroBasedPage = page - 1
+  //   const { data } = await api.get( `${UPLOAD_api}?page=${zeroBasedPage}&size=${size}`, {
+  //     timeout: UPLOAD_TIMEOUT_MS,
+  //   })
+  //   return data
+  // },
 
-// async getMastercat(
-//   page: number = 1,
-//   size: number = 5
-// ): Promise<PageResponse<MasterCat>> {
-//   const zeroBasedPage = page - 1
-//   const { data } = await api.get(
-//     `${UPLOAD_api}?page=${zeroBasedPage}&size=${size}`,
-//     { timeout: UPLOAD_TIMEOUT_MS }
-//   )
-//   return data
-// },
+async getMasterCat2(
+  page: number = 1,
+  size: number = 5
+): Promise<PageResponse<MasterCat2>> {
+  const zeroBasedPage = page - 1
+  const { data } = await api.get(
+    `${UPLOAD_api}?page=${zeroBasedPage}&size=${size}`,
+    { timeout: UPLOAD_TIMEOUT_MS }
+  )
+  return data
+},
 }
 
 export default uploadServiceMasterCat2
