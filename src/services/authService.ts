@@ -73,7 +73,7 @@ const generateCodeChallenge = async (verifier: string): Promise<string> => {
     .replace(/=/g, '')
 }
 
-const KEYCLOAK_CLIENT_ID = import.meta.env.VITE_KEYCLOAK_CLIENT_ID || 'symphonia-react'
+const KEYCLOAK_CLIENT_ID = ENV.KEYCLOAK_CLIENT_ID
 const REDIRECT_URI = `${window.location.origin}/auth/callback`
 
 const authService = {
@@ -96,7 +96,7 @@ const authService = {
       code_challenge_method: 'S256',
     })
 
-    window.location.href = `${ENV.API_AUTH_KEYLOAK}/protocol/openid-connect/auth?${params.toString()}`
+    window.location.href = `${ENV.API_AUTH_KEYCLOAK}/protocol/openid-connect/auth?${params.toString()}`
   },
 
   async exchangeCode(code: string): Promise<AuthResponse> {
@@ -127,9 +127,17 @@ const authService = {
     return mapKeycloakResponse(data)
   },
 
-  async logout(): Promise<void> {
-    await apiKeycloak.post('/auth/logout')
-  },
+
+
+
+async logout(): Promise<void> {
+  // const redirectUri = `${window.location.origin}/login`
+  const loginUrl = `http://localhost:5173/login`
+  // const logoutUrl = `${ENV.API_AUTH_KEYCLOAK}/protocol/openid-connect/logout?post_logout_redirect_uri=${encodeURIComponent(redirectUri)}`
+  localStorage.clear()
+  window.location.href = loginUrl
+},
+
 
   async refreshToken(refreshToken: string): Promise<AuthResponse> {
     const params = new URLSearchParams({

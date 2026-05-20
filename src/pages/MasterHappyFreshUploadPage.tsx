@@ -1,51 +1,38 @@
 
-
-import { useState } from 'react'
-import { DragDropFile } from '../components/DragDropFile'
-import { ProgressBar } from '../components/ProgressBar'
-import { Card } from '../components/Card'
-import { Table } from '../components/Table'
-import Button from '../components/Button'
-
-// Import Presenter Hooks (semua logic di sini)
-import { useUploadPresenter } from '../hooks/useUploadPresenter'
-import { useDeletePresenter } from '../hooks/useDeletePresenterGeneric'
-import { useTablePresenter } from '../hooks/useTablePresenter'
-
-//  Import Utility untuk formatting
+import { DragDropFile } from '../components/DragDropFile.tsx'
+import { ProgressBar } from '../components/ProgressBar.tsx'
+import { Card } from '../components/Card.tsx'
+import { Table } from '../components/Table.tsx'
+import Button from '../components/Button.tsx'
 import { renderResponseContent } from '../utils/responseFormatter.tsx'
-import { formatValue } from '../utils/responseFormatter.tsx'
-
-//  Import Service
-import uploadService from '../services/uploadServiceHappyFresh.ts'
-
+import { happyFreshColumns } from '../columns/happyFreshColumns.tsx'
+import { useHappyFreshPresenter } from '../hooks/useHappyFreshPresenter.ts'
+import type { HappyFresh } from '../models/HappyFresh.ts'
 
 export default function MasterHappyFreshUploadPage() {
-  //  Upload Logic - dari useUploadPresenter hook
-  const { 
-    progress, 
-    loading, 
-    processing, 
-    error, 
-    success, 
-    uploadedFile, 
-    responseData, 
-    onFileSubmit 
-  } = useUploadPresenter({ uploadFn: uploadService.uploadMasterCatFile })
-
-  //  Delete Logic - dari useDeletePresenter hook (generic)
   const {
+    // upload
+    handleFileSubmit,
+    loading,
+    progress,
+    processing,
+    error,
+    success,
+    uploadedFile,
+    responseData,
+    showUploadResponse,
+    setShowUploadResponse,
+
+    // delete
     deleting,
     deleteError,
     deleteSuccess,
     deleteResponse,
     showDeleteResponse,
-    onDeleteClicked,
     setShowDeleteResponse,
-  } = useDeletePresenter(uploadService.deleteMaster)
+    onDeleteClicked,
 
-  //  Table & Pagination Logic - dari useTablePresenter hook (generic)
-  const {
+    // table
     tableData,
     tableLoading,
     tableError,
@@ -53,92 +40,39 @@ export default function MasterHappyFreshUploadPage() {
     pageSize,
     totalItems,
     totalPages,
-    isLastPage,
     onPageChange,
     onPageSizeChange,
     onRefresh,
-  } = useTablePresenter(uploadService.getHappyfresh)
+  } = useHappyFreshPresenter()
 
-  //  Local UI state (hanya untuk visibility toggle)
-  const [showUploadResponse, setShowUploadResponse] = useState(true)
-
-  
-  //  Handler untuk file upload
-  const handleFileSubmit = async (file: File) => {
-    setShowUploadResponse(true)
-    await onFileSubmit(file)
-  }
-
-  //  Table columns configuration
-  const tableColumns: any[] = [
-    {
-      accessorKey: 'branchid',
-      header: 'Branch ID',
-      cell: (props: any) => {
-        const value = props.getValue()
-        return <span>{formatValue(value)}</span>
-      },
-    },
-     {
-      accessorKey: 'article',
-      header: 'Article',
-      cell: (props: any) => {
-        const value = props.getValue()
-        return <span>{formatValue(value)}</span>
-      },
-    },
-    {
-      accessorKey: 'barcode',
-      header: 'Barcode',
-      cell: (props: any) => {
-        const value = props.getValue()
-        return <span>{formatValue(value)}</span>
-      },
-    },
-    {
-      accessorKey: 'category',
-      header: 'Category',
-      cell: (props: any) => {
-        const value = props.getValue()
-        return <span>{formatValue(value)}</span>
-      },
-    },
-    
-    {
-      accessorKey: 'subcategory',
-      header: 'Subcategory',
-      cell: (props: any) => {
-        const value = props.getValue()
-        return <span>{formatValue(value)}</span>
-      },
-    },
-  ]
+  const tableColumns = happyFreshColumns
 
   return (
     <div className="w-full min-h-screen bg-slate-50 p-6">
       <div className="max-w-6xl mx-auto space-y-6">
-        {/* Upload and Delete Section - Side by Side */}
+
+        {/* Upload + Delete */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Upload Section */}
+
+          {/* Upload */}
           <Card
-            title="HappyFresh Upload"
-            description="Upload a CSV file to submit master category data to the HappyFresh API."
+            title="Happy Fresh Upload"
+            description="Upload a CSV file to submit Happy Fresh data to the API."
             variant="elevated"
             className="shadow-xl"
           >
             <div className="space-y-6">
+
               <Card variant="outlined" className="p-4">
-                <div className="space-y-4">
-                  <p className="text-sm text-gray-600">
-                    Drag a CSV file here or click the area to select a file for upload.
-                  </p>
-                  <DragDropFile
-                    onFileSelect={handleFileSubmit}
-                    accept=".csv"
-                    disabled={loading}
-                    loading={loading}
-                  />
-                </div>
+                <p className="text-sm text-gray-600 mb-4">
+                  Drag a CSV file here or click the area to select a file for upload.
+                </p>
+                <DragDropFile
+                  onFileSelect={handleFileSubmit}
+                  accept=".csv"
+                  disabled={loading}
+                  loading={loading}
+                />
               </Card>
 
               {loading && progress > 0 && (
@@ -162,29 +96,19 @@ export default function MasterHappyFreshUploadPage() {
               {error && (
                 <Card variant="outlined" className="border-red-200 bg-red-50 p-4">
                   <p className="text-sm text-red-700">
-                    <span className="font-semibold">Error:</span> {error}
+                    <b>Error:</b> {error}
                   </p>
                 </Card>
               )}
 
               {success && uploadedFile && (
-                <Card variant="elevated" className="space-y-5 p-4">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <p className="text-sm font-semibold text-green-700">Upload successful!</p>
-                      <p className="text-sm text-green-600 mt-1">File name: {uploadedFile}</p>
-                    </div>
-                  </div>
-
+                <Card variant="elevated" className="p-4 space-y-4">
                   {responseData && showUploadResponse && (
                     <Card variant="outlined" className="p-4">
-                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                        <div>
-                          <p className="text-sm font-semibold text-green-700">API Response</p>
-                          <p className="text-sm text-gray-600 mt-1">
-                            Summary of the upload result and server response.
-                          </p>
-                        </div>
+                      <div className="flex justify-between">
+                        <p className="text-sm font-semibold text-green-700">
+                          API Response
+                        </p>
                         <Button
                           label="Close"
                           onClick={() => setShowUploadResponse(false)}
@@ -192,57 +116,54 @@ export default function MasterHappyFreshUploadPage() {
                           size="small"
                         />
                       </div>
-                      <div className="mt-4 text-sm text-gray-700">
+
+                      <div className="mt-3 text-sm text-gray-700">
                         {renderResponseContent(responseData)}
                       </div>
                     </Card>
                   )}
                 </Card>
               )}
+
             </div>
           </Card>
 
-          {/* Delete Section */}
+          {/* Delete */}
           <Card
             title="Delete Data"
-            description="Clear all HappyFresh category data from the database."
+            description="Clear all happy fresh data from the database."
             variant="outlined"
             className="shadow-lg"
           >
-            <div className="space-y-4">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm text-gray-600">
-                    Press the button to clear the HappyFresh category data from the database.
-                  </p>
-                  <Button
-                    label={deleting ? 'Deleting...' : 'Delete All Data'}
-                    onClick={onDeleteClicked}
-                    disabled={deleting}
-                    variant="secondary"
-                    size="small"
-                  />
-                </div>
-              </div>
+            <p className="text-sm text-gray-600">
+              Press the button to clear the happy fresh data from the database.
+            </p>
+
+            <div className="mt-4 space-y-4">
+              <Button
+                label={deleting ? 'Deleting...' : 'Delete All Data'}
+                onClick={onDeleteClicked}
+                disabled={deleting}
+                variant="secondary"
+                size="small"
+              />
 
               {deleteSuccess && (
-                <Card variant="outlined" className="border-green-200 bg-green-50 p-4">
+                <Card className="p-3 bg-green-50 border-green-200">
                   <p className="text-sm text-green-700">{deleteSuccess}</p>
                 </Card>
               )}
 
               {deleteError && (
-                <Card variant="outlined" className="border-red-200 bg-red-50 p-4">
+                <Card className="p-3 bg-red-50 border-red-200">
                   <p className="text-sm text-red-700">{deleteError}</p>
                 </Card>
               )}
 
               {deleteResponse && showDeleteResponse && (
-                <Card variant="outlined" className="p-4">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <p className="text-sm font-semibold text-green-700">Delete API Response</p>
-                    </div>
+                <Card className="p-4">
+                  <div className="flex justify-between">
+                    <p className="text-sm font-semibold">Delete API Response</p>
                     <Button
                       label="Close"
                       onClick={() => setShowDeleteResponse(false)}
@@ -250,7 +171,8 @@ export default function MasterHappyFreshUploadPage() {
                       size="small"
                     />
                   </div>
-                  <div className="mt-4 text-sm text-gray-700">
+
+                  <div className="mt-2">
                     {renderResponseContent(deleteResponse)}
                   </div>
                 </Card>
@@ -259,128 +181,78 @@ export default function MasterHappyFreshUploadPage() {
           </Card>
         </div>
 
-        {/* Data Table Section - Full Width */}
+        {/* Table */}
         <Card
-          title="HappyFresh Category Data"
-          description="View and manage HappyFresh category data with pagination."
-          variant="elevated"
+          title="Happy Fresh Data"
+          description="View and manage Happy Fresh data with pagination."
           className="shadow-xl"
         >
           <div className="space-y-4">
-            {/* Table Controls */}
-            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-              <div className="flex items-center gap-4">
+
+            {/* Controls */}
+            <div className="flex justify-between items-center">
+              <div className="flex gap-4">
                 <Button
                   label="Refresh Data"
                   onClick={onRefresh}
                   disabled={tableLoading}
-                  variant="secondary"
                   size="small"
                 />
-                <div className="flex items-center gap-2">
-                  <label htmlFor="pageSize" className="text-sm text-gray-600">Page Size:</label>
-                  <select
-                    id="pageSize"
-                    value={pageSize}
-                    onChange={(e) => onPageSizeChange(Number(e.target.value))}
-                    className="px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500"
-                  >
-                    <option value={5}>5</option>
-                    <option value={10}>10</option>
-                    <option value={20}>20</option>
-                    <option value={50}>50</option>
-                  </select>
-                </div>
+
+                <select
+                  value={pageSize}
+                  onChange={(e) => onPageSizeChange(Number(e.target.value))}
+                  className="border px-2 py-1 text-sm"
+                >
+                  <option value={5}>5</option>
+                  <option value={10}>10</option>
+                  <option value={20}>20</option>
+                  <option value={50}>50</option>
+                </select>
               </div>
-              <div className="text-sm text-gray-600">
-                Total: {totalItems} items • Page {currentPage} of {totalPages}
-              </div>
+
+              <p className="text-sm text-gray-600">
+                Total: {totalItems} • Page {currentPage} / {totalPages}
+              </p>
             </div>
 
             {/* Table */}
             {tableLoading ? (
-              <Card variant="outlined" className="p-8">
-                <div className="flex items-center justify-center">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
-                  <span className="ml-2 text-gray-600">Loading data...</span>
-                </div>
-              </Card>
+              <p>Loading...</p>
             ) : tableError ? (
-              <Card variant="outlined" className="border-red-200 bg-red-50 p-4">
-                <p className="text-sm text-red-700">
-                  <span className="font-semibold">Error:</span> {tableError}
-                </p>
-                <Button
-                  label="Retry"
-                  onClick={onRefresh}
-                  variant="secondary"
-                  size="small"
-                />
-              </Card>
+              <p>Error: {tableError}</p>
             ) : tableData.length === 0 ? (
-              <Card variant="outlined" className="p-8">
-                <div className="text-center text-gray-500">
-                  <p>No data available</p>
-                  <Button
-                    label="Load Data"
-                    onClick={onRefresh}
-                    variant="primary"
-                    size="small"
-                  />
-                </div>
-              </Card>
+              <p>No data available</p>
             ) : (
-              <Table<any>
+              <Table<HappyFresh>
                 data={tableData}
                 columns={tableColumns}
-                enablePagination={false} // We'll handle pagination manually
-                enableSorting={true}
-                enableFiltering={true}
+                enablePagination={false}
+                enableSorting
+                enableFiltering
                 pageSize={pageSize}
-                className="shadow-sm"
               />
             )}
 
-            {/* Manual Pagination */}
+            {/* Pagination */}
             {tableData.length > 0 && totalPages > 1 && (
-              <div className="flex items-center justify-between">
+              <div className="flex justify-between">
                 <div className="flex gap-2">
-                  <Button
-                    label="First"
-                    onClick={() => onPageChange(1)}
-                    disabled={currentPage === 1 || tableLoading}
-                    variant="secondary"
-                    size="small"
-                  />
-                  <Button
-                    label="Previous"
-                    onClick={() => onPageChange(currentPage - 1)}
-                    disabled={currentPage === 1 || tableLoading}
-                    variant="secondary"
-                    size="small"
-                  />
-                  <Button
-                    label="Next"
-                    onClick={() => onPageChange(currentPage + 1)}
-                    disabled={isLastPage || tableLoading}
-                    variant="secondary"
-                    size="small"
-                  />
-                  <Button
-                    label="Last"
-                    onClick={() => onPageChange(totalPages)}
-                    disabled={isLastPage || tableLoading}
-                    variant="secondary"
-                    size="small"
-                  />
+                  <Button label="First" onClick={() => onPageChange(1)} />
+                  <Button label="Prev" onClick={() => onPageChange(currentPage - 1)} />
+                  <Button label="Next" onClick={() => onPageChange(currentPage + 1)} />
+                  <Button label="Last" onClick={() => onPageChange(totalPages)} />
                 </div>
-                <div className="text-sm text-gray-600">
+
+                <p className="text-sm">
                   Page {currentPage} of {totalPages}
-                </div>
+                </p>
               </div>
             )}
+
           </div>
         </Card>
+
       </div>
     </div>
   )

@@ -4,15 +4,16 @@ import type { GrabMartItem } from '../models/GrabMartItem'
 import type { PageResponse } from '../models/PageResponse'
 
 const UPLOAD_api = `${ENV.API_GRAB_BASE_URL}/upload/grabmart_item`
-const UPLOAD_TIMEOUT_MS = 43200000
 
-const uploadServiceGrabMartItem = {
+const uploadServiceGrabMartItem = {//grabmaryitemservice
   async uploadFile(file: File, onProgress?: (percent: number) => void) {
     const formData = new FormData()
     formData.append('file', file)
 
     const { data } = await api.post(UPLOAD_api, formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
+      headers: { 
+        'Content-Type': 'multipart/form-data',
+      },
       onUploadProgress: (e) => {
         if (e.total) {
           onProgress?.(Math.round((e.loaded * 100) / e.total))
@@ -27,8 +28,8 @@ const uploadServiceGrabMartItem = {
     formData.append('file', file)
 
     const { data } = await api.post(UPLOAD_api, formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-      timeout: UPLOAD_TIMEOUT_MS,
+      headers: { 
+        'Content-Type': 'multipart/form-data' },
       onUploadProgress: (e) => {
         if (e.total) {
           onProgress?.(Math.round((e.loaded * 100) / e.total))
@@ -39,30 +40,16 @@ const uploadServiceGrabMartItem = {
   },
 
   async deleteMaster() {
-    const { data } = await api.delete(UPLOAD_api, {
-      timeout: UPLOAD_TIMEOUT_MS,
-    })
+    const { data } = await api.delete(UPLOAD_api,)
     return data
   },
-  // async getGrabMartItems(page: number = 1, size: number = 5) {
-  //   const zeroBasedPage = page - 1
-  //   const { data } = await api.get(`${UPLOAD_api}?page=${zeroBasedPage}&size=${size}`, {
-  //     timeout: UPLOAD_TIMEOUT_MS,
-  //   })
-  //   return data
-  // },
-
-  // import type { MasterCat } from '../models/masterCat'
-  // import type { PageResponse } from '../models/PageResponse'
   async getGrabMartItems(
     page: number = 1,
     size: number = 5
   ): Promise<PageResponse<GrabMartItem>> {
     const zeroBasedPage = page - 1
     const { data } = await api.get(
-      `${UPLOAD_api}?page=${zeroBasedPage}&size=${size}`,
-      { timeout: UPLOAD_TIMEOUT_MS }
-    )
+      `${UPLOAD_api}?page=${zeroBasedPage}&size=${size}`)
     return data
   },
 }

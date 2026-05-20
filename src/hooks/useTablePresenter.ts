@@ -10,9 +10,9 @@
  * ║ const table = useTablePresenter(uploadService.getMasterCatWeight)║
  * ║                                                               ║
  * ║ Keuntungan:                                                   ║
- * ║ ✅ 1 hook untuk semua upload pages                           ║
- * ║ ✅ Tidak ada code duplication                                ║
- * ║ ✅ Easy to maintain & extend                                 ║
+ * ║  1 hook untuk semua upload pages                           ║
+ * ║  Tidak ada code duplication                                ║
+ * ║  Easy to maintain & extend                                 ║
  * ╚═══════════════════════════════════════════════════════════════╝
  */
 
@@ -40,19 +40,19 @@ interface UseTablePresenterReturn {
 export function useTablePresenter(
   fetchFn: (page: number, size: number) => Promise<any>
 ): UseTablePresenterReturn {
-  // ✅ State untuk table data
+  //  State untuk table data
   const [tableData, setTableData] = useState<any[]>([])
   const [tableLoading, setTableLoading] = useState(false)
   const [tableError, setTableError] = useState<string | null>(null)
 
-  // ✅ State untuk pagination
+  //  State untuk pagination
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize, setPageSize] = useState(5)
   const [totalItems, setTotalItems] = useState(0)
   const [totalPages, setTotalPages] = useState(0)
   const [isLastPage, setIsLastPage] = useState(false)
 
-  // ✅ Fetch data dari API menggunakan fetchFn yang di-pass
+  //  Fetch data dari API menggunakan fetchFn yang di-pass
   const fetchTableData = useCallback(
     async (page: number = currentPage, size: number = pageSize) => {
       setTableLoading(true)
@@ -91,23 +91,23 @@ export function useTablePresenter(
     [currentPage, pageSize, fetchFn]
   )
 
-  // ✅ Auto-fetch ketika page atau pageSize berubah
+  //  Auto-fetch ketika page atau pageSize berubah
   useEffect(() => {
     fetchTableData(currentPage, pageSize)
   }, [fetchTableData])
 
-  // ✅ Handler untuk page change
+  //  Handler untuk page change
   const onPageChange = useCallback((page: number) => {
     setCurrentPage(page)
   }, [])
 
-  // ✅ Handler untuk page size change
+  //  Handler untuk page size change
   const onPageSizeChange = useCallback((size: number) => {
     setPageSize(size)
     setCurrentPage(1) // Reset ke halaman 1 saat ganti page size
   }, [])
 
-  // ✅ Handler untuk refresh data
+  //  Handler untuk refresh data
   const onRefresh = useCallback(() => {
     fetchTableData(currentPage, pageSize)
   }, [fetchTableData, currentPage, pageSize])

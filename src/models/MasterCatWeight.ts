@@ -5,7 +5,7 @@ export interface MasterCatWeight {
   prodid: string
   cat: string
   barcode: string
-  prodname: string
+  productname: string
   maxcount: number
   whtunit: string
   wvalue: number

@@ -1,18 +1,4 @@
-/**
- * ╔═══════════════════════════════════════════════════════════════╗
- * ║ GENERIC DELETE PRESENTER HOOK                                ║
- * ║                                                               ║
- * ║ Reusable untuk SEMUA upload pages yang punya delete button   ║
- * ║                                                               ║
- * ║ Usage:                                                        ║
- * ║ const delete = useDeletePresenter(uploadService.deleteMaster)║
- * ║                                                               ║
- * ║ Keuntungan:                                                   ║
- * ║ ✅ 1 hook untuk semua upload pages                           ║
- * ║ ✅ Tidak ada code duplication                                ║
- * ║ ✅ Easy to maintain & extend                                 ║
- * ╚═══════════════════════════════════════════════════════════════╝
- */
+
 
 import { useState } from 'react'
 
@@ -40,7 +26,7 @@ export function useDeletePresenter(
   const [deleteResponse, setDeleteResponse] = useState<any | null>(null)
   const [showDeleteResponse, setShowDeleteResponse] = useState(true)
 
-  // ✅ Handler untuk delete
+  //  Handler untuk delete
   const onDeleteClicked = async () => {
     setShowDeleteResponse(true)
     setDeleteError(null)

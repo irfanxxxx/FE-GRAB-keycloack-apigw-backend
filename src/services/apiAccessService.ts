@@ -1,7 +1,7 @@
-import api from './api'  // Gunakan instance api yang sudah ada untuk token auto-add
+import api from './api' 
 
 export interface ApiResponse {
-  data: any  // Ganti dengan tipe data spesifik
+  data: any  // Change this to a more specific type based on your API response structure
 }
 
 export const apiAccessService = {

@@ -6,11 +6,10 @@ import UploadPage from './pages/UploadPage'
 import MasterCatdetailsUploadPage from './pages/MasterCatDetailsUploadPage'
 import MasterCatUploadPage from './pages/MasterCatUploadPage'
 import NotFoundPage from './pages/NotFoundPage'
-// import ProtectedRoute from './components/ProtectedRoute'
+import ProtectedRoute from './components/ProtectedRoute'
 import { Sidebar } from './components/Sidebar'
 import { TopBar } from './components/TopBar'
 import { useSidebarPresenter } from './hooks/useSidebarPresenter'
-// import ApiAccessPage from './pages/ApiAccessPage'
 import MasterCat2UploadPage from './pages/MasterCat2UploadPage'
 import MasterCatWeightUploadPage from './pages/MasterCatWeightUploadPage'
 import MasterGrabMartItemUploadPage from './pages/MasterGrabMartItemUploadPage'
@@ -42,16 +41,17 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
-        {/* <Route path="/login" element={<ProtectedLayout><LoginPage /></ProtectedLayout>}/> */}
         <Route path="/auth/callback" element={<AuthCallbackPage />} />
+        <Route path="/callback-signin-oidc" element={<AuthCallbackPage />} />
 
         {/* Protected routes with sidebar */}
-        <Route path="/dashboard" element={<ProtectedLayout><DashboardPage /></ProtectedLayout>}/>
+        <Route path="/dashboard" element={<ProtectedRoute><ProtectedLayout><DashboardPage /></ProtectedLayout></ProtectedRoute>}/>
         <Route
           path="/upload"
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
               <ProtectedLayout>
                 <UploadPage />
               </ProtectedLayout>
@@ -61,7 +61,7 @@ function App() {
         <Route
           path="/upload-mastercatdetails"
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
             <ProtectedLayout>
               <MasterCatdetailsUploadPage />
             </ProtectedLayout>
@@ -72,7 +72,7 @@ function App() {
         <Route
           path="/upload-mastercat2"
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
             <ProtectedLayout>
               <MasterCat2UploadPage />
             </ProtectedLayout>
@@ -83,7 +83,7 @@ function App() {
         <Route
           path="/upload-mastercat"
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
             <ProtectedLayout>
               <MasterCatUploadPage />
             </ProtectedLayout>
@@ -94,7 +94,7 @@ function App() {
         <Route
           path="/upload-mastercatweight"
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
             <ProtectedLayout>
               <MasterCatWeightUploadPage />
             </ProtectedLayout>
@@ -105,7 +105,7 @@ function App() {
         <Route
           path="/upload-grabmart-items"
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
             <ProtectedLayout>
               <MasterGrabMartItemUploadPage />
             </ProtectedLayout>
@@ -116,7 +116,7 @@ function App() {
         <Route
           path="/upload-happyfresh"
           element={
-            // <ProtectedRoute>
+            <ProtectedRoute>
             <ProtectedLayout>
               <MasterHappyFreshUploadPage />
             </ProtectedLayout>

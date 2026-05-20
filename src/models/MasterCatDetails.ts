@@ -10,7 +10,7 @@ export interface MasterCatDetails {
   specialtype: string
   barcode: string
   maxcount: string
-  whtunit: string
+  wunit: string
   wvalue: string
   wcount: string
   price:string

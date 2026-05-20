@@ -20,7 +20,8 @@ export default function AuthCallbackPage() {
         setAuth(user, token, refreshToken)
         navigate('/dashboard', { replace: true })
       })
-      .catch(() => {
+      .catch((err: unknown) => {
+        console.error('Keycloak callback error:', err)
         navigate('/login', { replace: true })
       })
   }, [searchParams, navigate, setAuth])
