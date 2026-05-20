@@ -5,7 +5,7 @@ import type { PageResponse } from '../models/PageResponse'
 
 
 const UPLOAD_api = `${ENV.API_GRAB_BASE_URL}/upload/mastercat2csv`
-const uploadServiceMasterCat2 = {
+const MasterCat2Service = {
   async uploadFile(file: File, onProgress?: (percent: number) => void) {
     const formData = new FormData()
     formData.append('file', file)
@@ -61,5 +61,5 @@ async getMasterCat2(
   return data;
 },
 }
-export default uploadServiceMasterCat2
+export default MasterCat2Service
 

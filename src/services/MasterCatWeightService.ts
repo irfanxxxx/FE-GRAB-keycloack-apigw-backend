@@ -4,8 +4,7 @@ import type { MasterCatWeight } from '../models/MasterCatWeight'
   import type { PageResponse } from '../models/PageResponse'
 
 const UPLOAD_api = `${ENV.API_GRAB_BASE_URL}/upload/mastercatweight`
-
-const uploadServiceMasterCatweight = {
+const MasterCatweightService = {
   async uploadFile(file: File, onProgress?: (percent: number) => void) {
     const formData = new FormData()
     formData.append('file', file)
@@ -52,5 +51,5 @@ const uploadServiceMasterCatweight = {
   },
 }
 
-export default uploadServiceMasterCatweight
+export default MasterCatweightService
 

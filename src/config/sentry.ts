@@ -32,5 +32,5 @@ export const initSentry = () => {
     debug: import.meta.env.DEV,
   })
 
-  console.log(`✅ Sentry initialized for ${environment} environment`)
+  console.log(` Sentry initialized for ${environment} environment`)
 }

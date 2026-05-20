@@ -4,7 +4,7 @@ import type { MasterCatDetails } from '../models/MasterCatDetails'
   import type { PageResponse } from '../models/PageResponse'
 const UPLOAD_MASTER_URL = `${ENV.API_GRAB_BASE_URL}/upload/master_cat_details`
 
-const uploadServiceMasterCatDetails = {
+const MasterCatDetailsService = {
   async uploadFile(file: File, onProgress?: (percent: number) => void) {
     const formData = new FormData()
     formData.append('file', file)
@@ -55,5 +55,5 @@ const uploadServiceMasterCatDetails = {
   
 }
 
-export default uploadServiceMasterCatDetails
+export default MasterCatDetailsService
 

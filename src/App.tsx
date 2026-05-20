@@ -55,7 +55,7 @@ function App() {
               <ProtectedLayout>
                 <UploadPage />
               </ProtectedLayout>
-            // </ProtectedRoute>
+             </ProtectedRoute>
           }
         />
         <Route
@@ -65,7 +65,7 @@ function App() {
             <ProtectedLayout>
               <MasterCatdetailsUploadPage />
             </ProtectedLayout>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }
         />
 
@@ -76,7 +76,7 @@ function App() {
             <ProtectedLayout>
               <MasterCat2UploadPage />
             </ProtectedLayout>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }
         />
 
@@ -87,7 +87,7 @@ function App() {
             <ProtectedLayout>
               <MasterCatUploadPage />
             </ProtectedLayout>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }
         />
 
@@ -98,7 +98,7 @@ function App() {
             <ProtectedLayout>
               <MasterCatWeightUploadPage />
             </ProtectedLayout>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }
         />
 
@@ -109,7 +109,7 @@ function App() {
             <ProtectedLayout>
               <MasterGrabMartItemUploadPage />
             </ProtectedLayout>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }
         />
 
@@ -120,7 +120,7 @@ function App() {
             <ProtectedLayout>
               <MasterHappyFreshUploadPage />
             </ProtectedLayout>
-            // </ProtectedRoute>
+            </ProtectedRoute>
           }
         />
 

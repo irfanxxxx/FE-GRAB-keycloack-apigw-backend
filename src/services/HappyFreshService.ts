@@ -5,7 +5,7 @@ import type { PageResponse } from '../models/PageResponse'
 
 const UPLOAD_api = `${ENV.API_GRAB_BASE_URL}/upload/happyfresh`
 
-const uploadServiceHappyFresh = {
+const HappyFreshService = {
   async uploadFile(file: File, onProgress?: (percent: number) => void) {
     const formData = new FormData()
     formData.append('file', file)
@@ -55,5 +55,5 @@ const uploadServiceHappyFresh = {
   },
 }
 
-export default uploadServiceHappyFresh
+export default HappyFreshService
 
