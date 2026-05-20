@@ -13,7 +13,7 @@
  */
 
 import { useState } from 'react'
-import uploadService from '../services/uploadServiceMasterCat2'
+import uploadService from '../services/MasterCat2Service'
 
 interface UseDeletePresenterReturn {
   deleting: boolean

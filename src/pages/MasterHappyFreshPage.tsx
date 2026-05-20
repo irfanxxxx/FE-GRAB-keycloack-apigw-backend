@@ -9,7 +9,7 @@ import { happyFreshColumns } from '../columns/happyFreshColumns.tsx'
 import { useHappyFreshPresenter } from '../hooks/useHappyFreshPresenter.ts'
 import type { HappyFresh } from '../models/HappyFresh.ts'
 
-export default function MasterHappyFreshUploadPage() {
+export default function MasterHappyFreshPage() {
   const {
     // upload
     handleFileSubmit,

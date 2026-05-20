@@ -1,4 +1,4 @@
-import uploadService from '../services/uploadServiceGrabMartItem.ts'
+import uploadService from '../services/GrabMartItemService.ts'
 import { useUploadPagePresenter } from './UploadPagePresenter'
 export const useGrabmartItemPresenter = () => {
   return useUploadPagePresenter({

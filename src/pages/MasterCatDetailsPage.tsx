@@ -1,52 +1,52 @@
-
 import { DragDropFile } from '../components/DragDropFile.tsx'
 import { ProgressBar } from '../components/ProgressBar.tsx'
 import { Card } from '../components/Card.tsx'
 import { Table } from '../components/Table.tsx'
 import Button from '../components/Button.tsx'
+import { masterCatDetailsColumns } from '../columns/masterCatDetailsColumns.tsx'
+
+import { useMasterCatDetailsPresenter } from '../hooks/useMasterCatDetailsPresenter.ts'
 import { renderResponseContent } from '../utils/responseFormatter.tsx'
-import { grabMartItemColumns } from '../columns/grabMartItemColumns.tsx'
-import { useGrabmartItemPresenter } from '../hooks/useGrabmartItemPresenter.ts'
-import type { GrabMartItem } from '../models/GrabMartItem.ts'
+import type { MasterCatDetails } from '../models/MasterCatDetails.ts'
 
-export default function MasterGrabMartItemUploadPage() {
+export default function MasterCatDetailsPage() {
+  // const presenter = useMasterCatDetailsPresenter()
   const {
-    // upload
-    handleFileSubmit,
-    loading,
-    progress,
-    processing,
-    error,
-    success,
-    uploadedFile,
-    responseData,
-    showUploadResponse,
-    setShowUploadResponse,
-
-    // delete
-    deleting,
-    deleteError,
-    deleteSuccess,
-    deleteResponse,
-    showDeleteResponse,
-    setShowDeleteResponse,
-    onDeleteClicked,
-
-    // table
-    tableData,
-    tableLoading,
-    tableError,
-    currentPage,
-    pageSize,
-    totalItems,
-    totalPages,
-    onPageChange,
-    onPageSizeChange,
-    onRefresh,
-  } = useGrabmartItemPresenter()
-
-  const tableColumns = grabMartItemColumns
-
+      // upload
+      handleFileSubmit,
+      loading,
+      progress,
+      processing,
+      error,
+      success,
+      uploadedFile,
+      responseData,
+      showUploadResponse,
+      setShowUploadResponse,
+  
+      // delete
+      deleting,
+      deleteError,
+      deleteSuccess,
+      deleteResponse,
+      showDeleteResponse,
+      setShowDeleteResponse,
+      onDeleteClicked,
+  
+      // table
+      tableData,
+      tableLoading,
+      tableError,
+      currentPage,
+      pageSize,
+      totalItems,
+      totalPages,
+      onPageChange,
+      onPageSizeChange,
+      onRefresh,
+    } = useMasterCatDetailsPresenter()
+  
+    const tableColumns = masterCatDetailsColumns
   return (
     <div className="w-full min-h-screen bg-slate-50 p-6">
       <div className="max-w-6xl mx-auto space-y-6">
@@ -56,8 +56,8 @@ export default function MasterGrabMartItemUploadPage() {
 
           {/* Upload */}
           <Card
-            title="Grab Mart Item Upload"
-            description="Upload a CSV file to submit Grab Mart Item data to the API."
+            title="Mastercat Weight Upload"
+            description="Upload a CSV file to submit master category weight data to the mastercat weight API."
             variant="elevated"
             className="shadow-xl"
           >
@@ -131,12 +131,12 @@ export default function MasterGrabMartItemUploadPage() {
           {/* Delete */}
           <Card
             title="Delete Data"
-            description="Clear all grab mart item data from the database."
+            description="Clear all mastercat weight data from the database."
             variant="outlined"
             className="shadow-lg"
           >
             <p className="text-sm text-gray-600">
-              Press the button to clear the grab mart item data from the database.
+              Press the button to clear the mastercat weight data from the database.
             </p>
 
             <div className="mt-4 space-y-4">
@@ -183,8 +183,8 @@ export default function MasterGrabMartItemUploadPage() {
 
         {/* Table */}
         <Card
-          title="Grab Mart Item Data"
-          description="View and manage Grab Mart Item data with pagination."
+          title="Mastercat2 Data"
+          description="View and manage master category weight data with pagination."
           className="shadow-xl"
         >
           <div className="space-y-4">
@@ -224,7 +224,7 @@ export default function MasterGrabMartItemUploadPage() {
             ) : tableData.length === 0 ? (
               <p>No data available</p>
             ) : (
-              <Table<GrabMartItem>
+              <Table<MasterCatDetails>
                 data={tableData}
                 columns={tableColumns}
                 enablePagination={false}

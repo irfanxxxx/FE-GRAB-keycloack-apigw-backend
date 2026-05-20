@@ -5,11 +5,11 @@ import { Card } from '../components/Card.tsx'
 import { Table } from '../components/Table.tsx'
 import Button from '../components/Button.tsx'
 import { renderResponseContent } from '../utils/responseFormatter.tsx'
-import { masterCatWeightColumns } from '../columns/masterCatWeightColumns.tsx'
-import { useMasterCatWeightPresenter } from '../hooks/useMasterCatWeightPresenter.ts'
-import type { MasterCatWeight } from '../models/MasterCatWeight.ts'
+import { grabMartItemColumns } from '../columns/grabMartItemColumns.tsx'
+import { useGrabmartItemPresenter } from '../hooks/useGrabmartItemPresenter.ts'
+import type { GrabMartItem } from '../models/GrabMartItem.ts'
 
-export default function MasterCatWeightUploadPage() {
+export default function MasterGrabMartItemPage() {
   const {
     // upload
     handleFileSubmit,
@@ -43,9 +43,9 @@ export default function MasterCatWeightUploadPage() {
     onPageChange,
     onPageSizeChange,
     onRefresh,
-  } = useMasterCatWeightPresenter()
+  } = useGrabmartItemPresenter()
 
-  const tableColumns = masterCatWeightColumns
+  const tableColumns = grabMartItemColumns
 
   return (
     <div className="w-full min-h-screen bg-slate-50 p-6">
@@ -56,8 +56,8 @@ export default function MasterCatWeightUploadPage() {
 
           {/* Upload */}
           <Card
-            title="Mastercat Weight Upload"
-            description="Upload a CSV file to submit master category weight data to the mastercat weight API."
+            title="Grab Mart Item Upload"
+            description="Upload a CSV file to submit Grab Mart Item data to the API."
             variant="elevated"
             className="shadow-xl"
           >
@@ -131,12 +131,12 @@ export default function MasterCatWeightUploadPage() {
           {/* Delete */}
           <Card
             title="Delete Data"
-            description="Clear all mastercat weight data from the database."
+            description="Clear all grab mart item data from the database."
             variant="outlined"
             className="shadow-lg"
           >
             <p className="text-sm text-gray-600">
-              Press the button to clear the mastercat weight data from the database.
+              Press the button to clear the grab mart item data from the database.
             </p>
 
             <div className="mt-4 space-y-4">
@@ -183,8 +183,8 @@ export default function MasterCatWeightUploadPage() {
 
         {/* Table */}
         <Card
-          title="Mastercat Weight Data"
-          description="View and manage master category weight data with pagination."
+          title="Grab Mart Item Data"
+          description="View and manage Grab Mart Item data with pagination."
           className="shadow-xl"
         >
           <div className="space-y-4">
@@ -224,7 +224,7 @@ export default function MasterCatWeightUploadPage() {
             ) : tableData.length === 0 ? (
               <p>No data available</p>
             ) : (
-              <Table<MasterCatWeight>
+              <Table<GrabMartItem>
                 data={tableData}
                 columns={tableColumns}
                 enablePagination={false}

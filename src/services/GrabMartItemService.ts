@@ -5,7 +5,7 @@ import type { PageResponse } from '../models/PageResponse'
 
 const UPLOAD_api = `${ENV.API_GRAB_BASE_URL}/upload/grabmart_item`
 
-const uploadServiceGrabMartItem = {//grabmaryitemservice
+const GrabMartItemService = {//grabmaryitemservice
   async uploadFile(file: File, onProgress?: (percent: number) => void) {
     const formData = new FormData()
     formData.append('file', file)
@@ -54,5 +54,5 @@ const uploadServiceGrabMartItem = {//grabmaryitemservice
   },
 }
 
-export default uploadServiceGrabMartItem
+export default GrabMartItemService
 

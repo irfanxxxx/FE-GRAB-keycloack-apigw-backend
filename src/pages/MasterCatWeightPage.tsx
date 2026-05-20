@@ -1,52 +1,52 @@
+
 import { DragDropFile } from '../components/DragDropFile.tsx'
 import { ProgressBar } from '../components/ProgressBar.tsx'
 import { Card } from '../components/Card.tsx'
 import { Table } from '../components/Table.tsx'
 import Button from '../components/Button.tsx'
-import { masterCatDetailsColumns } from '../columns/masterCatDetailsColumns.tsx'
-
-import { useMasterCatDetailsPresenter } from '../hooks/useMasterCatDetailsPresenter.ts'
 import { renderResponseContent } from '../utils/responseFormatter.tsx'
-import type { MasterCatDetails } from '../models/MasterCatDetails.ts'
+import { masterCatWeightColumns } from '../columns/masterCatWeightColumns.tsx'
+import { useMasterCatWeightPresenter } from '../hooks/useMasterCatWeightPresenter.ts'
+import type { MasterCatWeight } from '../models/MasterCatWeight.ts'
 
-export default function MasterCatDetailsUploadPage() {
-  // const presenter = useMasterCatDetailsPresenter()
+export default function MasterCatWeightPage() {
   const {
-      // upload
-      handleFileSubmit,
-      loading,
-      progress,
-      processing,
-      error,
-      success,
-      uploadedFile,
-      responseData,
-      showUploadResponse,
-      setShowUploadResponse,
-  
-      // delete
-      deleting,
-      deleteError,
-      deleteSuccess,
-      deleteResponse,
-      showDeleteResponse,
-      setShowDeleteResponse,
-      onDeleteClicked,
-  
-      // table
-      tableData,
-      tableLoading,
-      tableError,
-      currentPage,
-      pageSize,
-      totalItems,
-      totalPages,
-      onPageChange,
-      onPageSizeChange,
-      onRefresh,
-    } = useMasterCatDetailsPresenter()
-  
-    const tableColumns = masterCatDetailsColumns
+    // upload
+    handleFileSubmit,
+    loading,
+    progress,
+    processing,
+    error,
+    success,
+    uploadedFile,
+    responseData,
+    showUploadResponse,
+    setShowUploadResponse,
+
+    // delete
+    deleting,
+    deleteError,
+    deleteSuccess,
+    deleteResponse,
+    showDeleteResponse,
+    setShowDeleteResponse,
+    onDeleteClicked,
+
+    // table
+    tableData,
+    tableLoading,
+    tableError,
+    currentPage,
+    pageSize,
+    totalItems,
+    totalPages,
+    onPageChange,
+    onPageSizeChange,
+    onRefresh,
+  } = useMasterCatWeightPresenter()
+
+  const tableColumns = masterCatWeightColumns
+
   return (
     <div className="w-full min-h-screen bg-slate-50 p-6">
       <div className="max-w-6xl mx-auto space-y-6">
@@ -183,7 +183,7 @@ export default function MasterCatDetailsUploadPage() {
 
         {/* Table */}
         <Card
-          title="Mastercat2 Data"
+          title="Mastercat Weight Data"
           description="View and manage master category weight data with pagination."
           className="shadow-xl"
         >
@@ -224,7 +224,7 @@ export default function MasterCatDetailsUploadPage() {
             ) : tableData.length === 0 ? (
               <p>No data available</p>
             ) : (
-              <Table<MasterCatDetails>
+              <Table<MasterCatWeight>
                 data={tableData}
                 columns={tableColumns}
                 enablePagination={false}

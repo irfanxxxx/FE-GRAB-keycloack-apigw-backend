@@ -1,10 +1,4 @@
 
-  //UTILITY FILE - Shared formatting functions
-  //Locigal lebih enak di utils, bukan di component
- // Supaya bisa di reuse di berbagai component tanpa duplikasi
- 
-
-// Fungsi untuk mengubah key menjadi format yang lebih manusiawi
 export function humanizeKey(key: string): string {
   return key
     .replace(/_/g, ' ')

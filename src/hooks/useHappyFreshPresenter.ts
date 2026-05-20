@@ -116,7 +116,7 @@
 //   }
 // }
 
-import uploadService from '../services/uploadServiceHappyFresh'
+import uploadService from '../services/HappyFreshService'
 import { useUploadPagePresenter } from './UploadPagePresenter'
 
 export const useHappyFreshPresenter = () => {

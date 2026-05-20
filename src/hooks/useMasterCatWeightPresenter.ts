@@ -1,4 +1,4 @@
-import uploadService from '../services/uploadServiceMasterCatWeight.ts'
+import uploadService from '../services/MasterCatWeightService.ts'
 import { useUploadPagePresenter } from './UploadPagePresenter'
 export const useMasterCatWeightPresenter = () => {
   return useUploadPagePresenter({

@@ -1,4 +1,4 @@
-import uploadService from '../services/uploadServiceMasterCat.ts'
+import uploadService from '../services/MasterCatService.ts'
 import { useUploadPagePresenter } from './UploadPagePresenter'
 export const useMasterCatPresenter = () => {
   return useUploadPagePresenter({

@@ -1,52 +1,58 @@
+
+
+// import { useEffect, useState } from 'react'
 import { DragDropFile } from '../components/DragDropFile.tsx'
 import { ProgressBar } from '../components/ProgressBar.tsx'
 import { Card } from '../components/Card.tsx'
 import { Table } from '../components/Table.tsx'
 import Button from '../components/Button.tsx'
-import { masterCat2Columns } from '../columns/masterCat2Columns.tsx'
+import { useMasterCatPresenter } from '../hooks/useMasterCatPresenter.ts'
+import type { MasterCat } from '../models/MasterCat.ts'
 
-import { useMasterCat2Presenter } from '../hooks/useMastercat2Presenter.ts'
+
 import { renderResponseContent } from '../utils/responseFormatter.tsx'
-import type { MasterCat2 } from '../models/MasterCat2.ts'
+import { masterCatColumns } from '../columns/masterCatColumns.tsx'
 
-export default function MasterCat2Page() {
-  // const presenter = useMasterCat2Presenter()
-  const {
-      // upload
-      handleFileSubmit,
-      loading,
-      progress,
-      processing,
-      error,
-      success,
-      uploadedFile,
-      responseData,
-      showUploadResponse,
-      setShowUploadResponse,
-  
-      // delete
-      deleting,
-      deleteError,
-      deleteSuccess,
-      deleteResponse,
-      showDeleteResponse,
-      setShowDeleteResponse,
-      onDeleteClicked,
-  
-      // table
-      tableData,
-      tableLoading,
-      tableError,
-      currentPage,
-      pageSize,
-      totalItems,
-      totalPages,
-      onPageChange,
-      onPageSizeChange,
-      onRefresh,
-    } = useMasterCat2Presenter()
-  
-    const tableColumns = masterCat2Columns
+
+
+export default function MasterCatPage() {
+   const {
+        // upload
+        handleFileSubmit,
+        loading,
+        progress,
+        processing,
+        error,
+        success,
+        uploadedFile,
+        responseData,
+        showUploadResponse,
+        setShowUploadResponse,
+    
+        // delete
+        deleting,
+        deleteError,
+        deleteSuccess,
+        deleteResponse,
+        showDeleteResponse,
+        setShowDeleteResponse,
+        onDeleteClicked,
+    
+        // table
+        tableData,
+        tableLoading,
+        tableError,
+        currentPage,
+        pageSize,
+        totalItems,
+        totalPages,
+        onPageChange,
+        onPageSizeChange,
+        onRefresh,
+      } = useMasterCatPresenter()
+    
+      const tableColumns = masterCatColumns
+
   return (
     <div className="w-full min-h-screen bg-slate-50 p-6">
       <div className="max-w-6xl mx-auto space-y-6">
@@ -224,7 +230,7 @@ export default function MasterCat2Page() {
             ) : tableData.length === 0 ? (
               <p>No data available</p>
             ) : (
-              <Table<MasterCat2>
+              <Table<MasterCat>
                 data={tableData}
                 columns={tableColumns}
                 enablePagination={false}
